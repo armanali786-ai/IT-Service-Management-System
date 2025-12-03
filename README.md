@@ -45,6 +45,7 @@ SQLite / MySQL	Database
 Git & GitHub	Version control
 
 📂 Project Structure
+
 it_service_request_management_system/
 │── it_service_request_management_system/     # Main Django project
 │── service_app/                              # App for ticket management
@@ -55,6 +56,7 @@ it_service_request_management_system/
 │── static/                                   # CSS, JS, images
 │── db.sqlite3                                # Database file
 │── manage.py
+
 
 
 ⚙️ Installation & Setup
