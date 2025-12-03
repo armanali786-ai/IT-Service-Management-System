@@ -1,0 +1,191 @@
+{% extends 'base.html' %}
+
+{% block title %}Pricing Plans - InfoSys Enterprise{% endblock %}
+
+{% block extra_css %}
+<style>
+    .pricing-hero {
+        background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-color) 100%);
+        color: white;
+        padding: 80px 0 60px;
+        text-align: center;
+    }
+    
+    .pricing-card {
+        background: white;
+        border-radius: 20px;
+        padding: 3rem 2rem;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+        position: relative;
+        height: 100%;
+    }
+    
+    .pricing-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    }
+    
+    .pricing-card.featured {
+        border: 3px solid var(--accent-color);
+        transform: scale(1.05);
+    }
+    
+    .pricing-card.featured::before {
+        content: 'MOST POPULAR';
+        position: absolute;
+        top: -15px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: linear-gradient(135deg, #f59e0b, #f97316);
+        color: white;
+        padding: 0.5rem 2rem;
+        border-radius: 20px;
+        font-weight: 700;
+        font-size: 0.75rem;
+        letter-spacing: 1px;
+    }
+    
+    .price-amount {
+        font-size: 3.5rem;
+        font-weight: 800;
+        color: var(--primary-color);
+        line-height: 1;
+    }
+    
+    .price-currency {
+        font-size: 1.5rem;
+        vertical-align: super;
+    }
+    
+    .feature-list {
+        list-style: none;
+        padding: 0;
+        margin: 2rem 0;
+    }
+    
+    .feature-list li {
+        padding: 0.75rem 0;
+        border-bottom: 1px solid #f1f5f9;
+    }
+    
+    .feature-list li:last-child {
+        border-bottom: none;
+    }
+    
+    .feature-list i {
+        color: #10b981;
+        margin-right: 0.75rem;
+        font-size: 1.2rem;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="pricing-hero">
+    <div class="container">
+        <h1 class="display-4 fw-bold mb-3">Choose Your Plan</h1>
+        <p class="lead opacity-75">Flexible pricing for teams of all sizes</p>
+    </div>
+</div>
+
+<div class="container py-5 my-5">
+    <div class="row g-4 justify-content-center align-items-stretch">
+        <div class="col-lg-5 col-md-6">
+            <div class="pricing-card">
+                <div class="text-center mb-4">
+                    <h3 class="fw-bold mb-3">6 Months Plan</h3>
+                    <div class="price-amount">
+                        <span class="price-currency">₹</span>4,999
+                    </div>
+                    <p class="text-muted mt-2">Billed semi-annually</p>
+                </div>
+                
+                <ul class="feature-list">
+                    <li><i class="bi bi-check-circle-fill"></i> Multi-tenant architecture</li>
+                    <li><i class="bi bi-check-circle-fill"></i> Unlimited tickets</li>
+                    <li><i class="bi bi-check-circle-fill"></i> Unlimited staff users</li>
+                    <li><i class="bi bi-check-circle-fill"></i> Role-based access control</li>
+                    <li><i class="bi bi-check-circle-fill"></i> Advanced analytics</li>
+                    <li><i class="bi bi-check-circle-fill"></i> Email notifications</li>
+                    <li><i class="bi bi-check-circle-fill"></i> Priority support</li>
+                    <li><i class="bi bi-check-circle-fill"></i> 99.9% uptime SLA</li>
+                </ul>
+                
+                <a href="{% url 'create_razorpay_order' %}?plan=6-month" class="btn btn-outline-professional w-100 py-3 mt-3">
+                    <i class="bi bi-cart-check me-2"></i>Get Started
+                </a>
+            </div>
+        </div>
+        
+        <div class="col-lg-5 col-md-6">
+            <div class="pricing-card featured">
+                <div class="text-center mb-4">
+                    <h3 class="fw-bold mb-3">1 Year Plan</h3>
+                    <div class="price-amount">
+                        <span class="price-currency">₹</span>8,999
+                    </div>
+                    <p class="text-muted mt-2">Billed annually <span class="badge bg-success ms-2">Save 25%</span></p>
+                </div>
+                
+                <ul class="feature-list">
+                    <li><i class="bi bi-check-circle-fill"></i> Multi-tenant architecture</li>
+                    <li><i class="bi bi-check-circle-fill"></i> Unlimited tickets</li>
+                    <li><i class="bi bi-check-circle-fill"></i> Unlimited staff users</li>
+                    <li><i class="bi bi-check-circle-fill"></i> Role-based access control</li>
+                    <li><i class="bi bi-check-circle-fill"></i> Advanced analytics</li>
+                    <li><i class="bi bi-check-circle-fill"></i> Email notifications</li>
+                    <li><i class="bi bi-check-circle-fill"></i> <strong>Premium support (24/7)</strong></li>
+                    <li><i class="bi bi-check-circle-fill"></i> <strong>99.99% uptime SLA</strong></li>
+                    <li><i class="bi bi-check-circle-fill"></i> <strong>Custom integrations</strong></li>
+                    <li><i class="bi bi-check-circle-fill"></i> <strong>Dedicated account manager</strong></li>
+                </ul>
+                
+                <a href="{% url 'create_razorpay_order' %}?plan=1-year" class="btn btn-professional w-100 py-3 mt-3">
+                    <i class="bi bi-star-fill me-2"></i>Get Started
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="text-center mt-5 pt-5">
+        <h3 class="fw-bold mb-4">All Plans Include</h3>
+        <div class="row g-4">
+            <div class="col-md-3 col-6">
+                <div class="p-3">
+                    <i class="bi bi-shield-check text-primary" style="font-size: 2.5rem;"></i>
+                    <h6 class="mt-3 fw-bold">Enterprise Security</h6>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="p-3">
+                    <i class="bi bi-lightning-charge text-primary" style="font-size: 2.5rem;"></i>
+                    <h6 class="mt-3 fw-bold">Fast Performance</h6>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="p-3">
+                    <i class="bi bi-cloud-check text-primary" style="font-size: 2.5rem;"></i>
+                    <h6 class="mt-3 fw-bold">Cloud-Based</h6>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="p-3">
+                    <i class="bi bi-arrow-clockwise text-primary" style="font-size: 2.5rem;"></i>
+                    <h6 class="mt-3 fw-bold">Auto Updates</h6>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="text-center mt-5 pt-5 px-3">
+        <div class="bg-light rounded-3 p-5">
+            <h3 class="fw-bold mb-3">Need a Custom Enterprise Solution?</h3>
+            <p class="text-muted mb-4">Contact our sales team for custom pricing and features tailored to your organization</p>
+            <a href="#" class="btn btn-professional px-5 py-3">
+                <i class="bi bi-chat-dots me-2"></i>Contact Sales
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

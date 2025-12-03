@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block title %}ISD Dashboard{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="row mb-4">
+        <div class="col">
+            <h2>Welcome, {{ staff.name }} (ISD)</h2>
+            <p>Company: {{ staff.company.company_name }}</p>
+        </div>
+        <div class="col text-end">
+            <a href="{% url 'staff_logout' %}" class="btn btn-outline-danger">Logout</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h4>Assigned Tickets</h4>
+        </div>
+        <div class="card-body">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Description</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for ticket in tickets %}
+                    <tr>
+                        <td>{{ ticket.title }}</td>
+                        <td>{{ ticket.description|truncatewords:10 }}</td>
+                        <td><span class="badge bg-secondary">{{ ticket.priority }}</span></td>
+                        <td><span class="badge bg-info">{{ ticket.status }}</span></td>
+                        <td>
+                            <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#updateModal{{ ticket.id }}">
+                                Update
+                            </button>
+                        </td>
+                    </tr>
+                    
+                    <div class="modal fade" id="updateModal{{ ticket.id }}" tabindex="-1">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title">Update Ticket: {{ ticket.title }}</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                </div>
+                                <form method="post" action="{% url 'update_ticket' ticket.id %}">
+                                    {% csrf_token %}
+                                    <div class="modal-body">
+                                        <div class="mb-3">
+                                            <label class="form-label">Progress Notes</label>
+                                            <textarea name="progress_notes" class="form-control" rows="3">{{ ticket.progress_notes }}</textarea>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Status</label>
+                                            <select name="status" class="form-select">
+                                                <option value="ASSIGNED" {% if ticket.status == 'ASSIGNED' %}selected{% endif %}>Assigned</option>
+                                                <option value="RESOLVED" {% if ticket.status == 'RESOLVED' %}selected{% endif %}>Resolved</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                        <button type="submit" class="btn btn-primary">Save changes</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="text-center">No tickets assigned yet</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

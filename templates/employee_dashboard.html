@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block title %}Employee Dashboard{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="row mb-4">
+        <div class="col">
+            <h2>Welcome, {{ staff.name }} (Employee)</h2>
+            <p>Company: {{ staff.company.company_name }}</p>
+        </div>
+        <div class="col text-end">
+            <a href="{% url 'staff_logout' %}" class="btn btn-outline-danger">Logout</a>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-header">
+            <h4>Create New Ticket</h4>
+        </div>
+        <div class="card-body">
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" 
+                        style="background-color:#1e3a8a; color:white; border:none; border-radius:5px; padding:6px 14px; font-size:14px;">
+                    Submit Ticket
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h4>My Tickets</h4>
+        </div>
+        <div class="card-body">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Category</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Created At</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for ticket in tickets %}
+                    <tr>
+                        <td>{{ ticket.title }}</td>
+                        <td>{{ ticket.category }}</td>
+                        <td><span class="badge bg-secondary">{{ ticket.priority }}</span></td>
+                        <td><span class="badge bg-info">{{ ticket.status }}</span></td>
+                        <td>{{ ticket.created_at|date:"M d, Y H:i" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="text-center">No tickets yet</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

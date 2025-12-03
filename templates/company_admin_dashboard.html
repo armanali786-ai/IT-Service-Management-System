@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+
+{% block title %}Company Dashboard{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="row mb-4">
+        <div class="col">
+            <h2>Welcome, {{ company.company_name }}</h2>
+            <p>Subscription: <span class="badge bg-success">{{ company.subscription_type }}</span> | Expires: {{ company.subscription_expiry|date:"M d, Y" }}</p>
+        </div>
+        <div class="col text-end">
+            <a href="{% url 'company_logout' %}" class="btn btn-outline-danger">Logout</a>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="card bg-primary text-white">
+                <div class="card-body">
+                    <h5>Total Staff</h5>
+                    <h2>{{ total_staff }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-info text-white">
+                <div class="card-body">
+                    <h5>Total Tickets</h5>
+                    <h2>{{ total_tickets }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-warning text-white">
+                <div class="card-body">
+                    <h5>Pending Tickets</h5>
+                    <h2>{{ pending_tickets }}</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h4>Staff Users</h4>
+            <a href="{% url 'add_staff_user' %}" class="btn btn-custom">Add Staff User</a>
+        </div>
+        <div class="card-body">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>User ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for staff in staff_users %}
+                    <tr>
+                        <td>{{ staff.user_id }}</td>
+                        <td>{{ staff.name }}</td>
+                        <td>{{ staff.email }}</td>
+                        <td><span class="badge bg-info">{{ staff.role }}</span></td>
+                        <td>
+                            <a href="{% url 'delete_staff_user' staff.id %}" class="btn btn-sm btn-danger" onclick="return confirm('Delete this user?')">Delete</a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="text-center">No staff users yet</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h4>Recent Tickets</h4>
+        </div>
+        <div class="card-body">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Created By</th>
+                        <th>Status</th>
+                        <th>Priority</th>
+                        <th>Created At</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for ticket in tickets|slice:":10" %}
+                    <tr>
+                        <td>{{ ticket.title }}</td>
+                        <td>{{ ticket.created_by.name }}</td>
+                        <td>
+                            <span class="badge" style="background-color: #f0f0f0; color: black;">
+                                {{ ticket.status }}
+                            </span>
+                        </td>
+                        <td><span class="badge bg-secondary">{{ ticket.priority }}</span></td>
+                        <td>{{ ticket.created_at|date:"M d, Y H:i" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="text-center">No tickets yet</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

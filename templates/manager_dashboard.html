@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block title %}Manager Dashboard{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="row mb-4">
+        <div class="col">
+            <h2>Welcome, {{ staff.name }} (Manager)</h2>
+            <p>Company: {{ staff.company.company_name }}</p>
+        </div>
+        <div class="col text-end">
+            <a href="{% url 'staff_logout' %}" class="btn btn-outline-danger">Logout</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h4>All Company Tickets</h4>
+        </div>
+        <div class="card-body">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Created By</th>
+                        <th>Assigned To</th>
+                        <th>Status</th>
+                        <th>Priority</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for ticket in tickets %}
+                    <tr>
+                        <td>{{ ticket.title }}</td>
+                        <td>{{ ticket.created_by.name }}</td>
+                        <td>{{ ticket.assigned_to.name|default:"Unassigned" }}</td>
+                        <td><span class="badge bg-info">{{ ticket.status }}</span></td>
+                        <td><span class="badge bg-secondary">{{ ticket.priority }}</span></td>
+                        <td>
+                            <form method="post" action="{% url 'assign_ticket' ticket.id %}" class="d-inline">
+                                {% csrf_token %}
+                                <select name="isd_id" class="form-select form-select-sm d-inline w-auto">
+                                    <option value="">Assign to...</option>
+                                    {% for isd in isd_users %}
+                                    <option value="{{ isd.id }}">{{ isd.name }}</option>
+                                    {% endfor %}
+                                </select>
+                                <button type="submit" class="btn btn-sm btn-primary">Assign</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center">No tickets yet</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

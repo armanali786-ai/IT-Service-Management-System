@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block title %}Payment Checkout{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-body p-5 text-center">
+                    <h2 class="mb-4">Complete Your Payment</h2>
+                    <p class="lead">Plan: <strong>{{ plan }}</strong></p>
+                    <p class="lead">Amount: <strong>₹{{ amount|floatformat:0|slice:":-2" }}</strong></p>
+
+                    <!-- Razorpay Payment Form -->
+                    <form id="razorpay-form" method="POST" action="{% url 'payment_success' %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="plan" value="{{ plan }}">
+                        <input type="hidden" name="razorpay_payment_id" id="razorpay_payment_id">
+                        <input type="hidden" name="razorpay_order_id" id="razorpay_order_id">
+                        <input type="hidden" name="razorpay_signature" id="razorpay_signature">
+
+                        <button id="pay-button" type="button" class="btn btn-primary">Pay with Razorpay</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<!-- Move Razorpay script outside the form -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+document.getElementById('pay-button').onclick = function(e) {
+    e.preventDefault();
+
+    const options = {
+        "key": "{{ api_key }}",
+        "amount": "{{ amount }}",
+        "currency": "INR",
+        "order_id": "{{ order_id }}",
+        "name": "InfoSys Platform",
+        "description": "{{ plan }} subscription",
+        "prefill": {
+            "name": "{{ company.company_name|default:'' }}",
+            "email": "{{ company.email|default:'' }}"
+        },
+        "theme": {
+            "color": "#0a3d62"
+        },
+        "handler": function (response){
+            document.getElementById('razorpay_payment_id').value = response.razorpay_payment_id;
+            document.getElementById('razorpay_order_id').value = response.razorpay_order_id;
+            document.getElementById('razorpay_signature').value = response.razorpay_signature;
+            document.getElementById('razorpay-form').submit();
+        },
+        "modal": {
+            "ondismiss": function(){
+                alert("Payment was cancelled or the popup was closed.");
+            }
+        }
+    };
+
+    const rzp = new Razorpay(options);
+    rzp.open();
+};
+</script>
+{% endblock %}
